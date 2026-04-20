@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipKeeper</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-kicker">PIXEL CLIPBOARD ARCHIVE</div>
+          <h1>CLIPKEEPER</h1>
+          <p>极简像素风剪贴板历史桌面端</p>
+        </div>
+
+        <div class="panel filters">
+          <label class="label" for="search">搜索记录</label>
+          <input id="search" class="input" placeholder="输入关键字检索" />
+          <div class="chips" id="filters">
+            <button data-days="7" class="chip">7天</button>
+            <button data-days="30" class="chip">30天</button>
+            <button data-days="365" class="chip active">365天</button>
+            <button data-days="0" class="chip">全部</button>
+          </div>
+        </div>
+
+        <div class="panel controls">
+          <div class="label-row">
+            <span class="label">监听状态</span>
+            <button id="togglePause" class="button ghost">暂停</button>
+          </div>
+          <div class="label-row">
+            <span class="label">开机自启</span>
+            <button id="toggleAutoStart" class="button ghost">切换</button>
+          </div>
+          <div class="label">历史目录</div>
+          <input id="dataDir" class="input mono" />
+          <div class="actions stack">
+            <button id="applyDir" class="button">应用路径</button>
+            <button id="openDir" class="button ghost">打开目录</button>
+          </div>
+        </div>
+
+        <div class="status panel" id="status">&gt; booting</div>
+      </aside>
+
+      <main class="workspace">
+        <section class="history panel">
+          <div class="section-head">
+            <span>历史记录</span>
+            <span id="entryCount">0 records</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+
+        <section class="preview panel">
+          <div class="section-head">
+            <span>内容预览</span>
+            <span id="selectedTime">未选中</span>
+          </div>
+          <pre id="previewContent" class="preview-content">选择一条记录后在这里查看完整内容。</pre>
+          <div class="actions">
+            <button id="copyEntry" class="button">复制</button>
+            <button id="deleteEntry" class="button ghost danger">删除</button>
+            <button id="clearEntries" class="button ghost danger">清空历史</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

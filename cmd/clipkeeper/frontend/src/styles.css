@@ -1,0 +1,354 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./assets/PressStart2P.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --shell: #d5d0b8;
+  --shell-shadow: #aaa385;
+  --screen-bezel: #4f5944;
+  --screen-bg: #b8c9a1;
+  --screen-bg-soft: #c6d5b1;
+  --screen-line: #6e7c5d;
+  --screen-line-soft: #8f9f79;
+  --text: #2d3827;
+  --text-soft: #53624a;
+  --text-faint: #718268;
+  --accent: #3f4f35;
+  --accent-soft: #6d7f5d;
+  --danger: #7b4d47;
+  --shadow: 0 0 0 3px rgba(79, 89, 68, 0.18), 10px 10px 0 rgba(87, 96, 73, 0.22);
+  --mono: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+  --pixel: "Press Start 2P", "Terminal", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 26%),
+    linear-gradient(135deg, #e4dfca, #c5bea2);
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  height: 100vh;
+  padding: 12px;
+  gap: 12px;
+}
+
+.sidebar,
+.workspace {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08)), var(--shell);
+  border: 4px solid var(--shell-shadow);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.36), 0 8px 18px rgba(72, 68, 56, 0.15);
+}
+
+.sidebar {
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 22px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+  gap: 12px;
+  border-radius: 28px;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background:
+    linear-gradient(rgba(79, 89, 68, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 89, 68, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)),
+    var(--screen-bg);
+  background-size: 14px 14px, 14px 14px, auto, auto;
+  border: 6px solid var(--screen-bezel);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 2px rgba(215, 226, 195, 0.65);
+  pointer-events: none;
+}
+
+.workspace > * {
+  position: relative;
+  z-index: 1;
+}
+
+.brand h1 {
+  margin: 6px 0 8px;
+  font-family: var(--pixel);
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.22);
+}
+
+.brand p,
+.brand-kicker {
+  margin: 0;
+}
+
+.brand p {
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.brand-kicker {
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03)), var(--screen-bg-soft);
+  border: 4px solid var(--screen-line);
+  box-shadow: var(--shadow);
+}
+
+.filters,
+.controls,
+.status {
+  padding: 10px;
+}
+
+.label,
+.section-head,
+.chip,
+.button {
+  font-family: var(--pixel);
+}
+
+.label,
+.section-head {
+  color: var(--text-soft);
+  text-transform: uppercase;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.label-row,
+.section-head,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-head {
+  padding: 10px 12px;
+  border-bottom: 4px solid var(--screen-line);
+}
+
+.input {
+  width: 100%;
+  border: 4px solid var(--screen-line);
+  background: #d8e4c5;
+  color: var(--text);
+  padding: 9px 10px;
+  outline: none;
+  margin-top: 6px;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.mono {
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip,
+.button,
+.entry {
+  border: 4px solid var(--screen-line);
+  background: #d0ddb9;
+  color: var(--text);
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.chip,
+.button {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.chip:hover,
+.button:hover,
+.entry:hover {
+  background: #dbe7c8;
+  border-color: var(--accent);
+  transform: translate(-1px, -1px);
+}
+
+.chip.active,
+.button:not(.ghost) {
+  background: var(--accent);
+  color: #dce9c8;
+  border-color: var(--accent);
+}
+
+.button.ghost {
+  background: rgba(216, 228, 197, 0.72);
+}
+
+.button.ghost.danger {
+  color: var(--danger);
+  border-color: #8b6a63;
+}
+
+.actions.stack {
+  margin-top: 8px;
+  justify-content: stretch;
+}
+
+
+.actions.stack .button {
+  flex: 1;
+}
+
+.history,
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.history-list {
+  padding: 8px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.entry {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+  background: rgba(216, 228, 197, 0.86);
+  border-color: var(--screen-line-soft);
+}
+
+.entry.active {
+  border-color: var(--accent);
+  background: #c3d1ab;
+  box-shadow: inset 0 0 0 2px rgba(63, 79, 53, 0.15);
+}
+
+.entry-time {
+  color: var(--text-soft);
+  font-family: var(--pixel);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.entry-preview {
+  color: var(--text);
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+.preview-content {
+  margin: 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.preview .actions {
+  padding: 0 12px 12px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.status {
+  color: var(--accent);
+  min-height: 42px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)), #c7d5b0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.empty {
+  padding: 14px;
+  color: var(--text-faint);
+  border: 4px dashed var(--screen-line-soft);
+  background: rgba(216, 228, 197, 0.58);
+}
+
+@media (max-width: 980px) {
+  .shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    overflow: visible;
+  }
+
+  .brand h1 {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "ClipKeeper",
+  "outputfilename": "clipkeeper",
+  "wailsjsdir": "./cmd/clipkeeper/frontend"
+}
